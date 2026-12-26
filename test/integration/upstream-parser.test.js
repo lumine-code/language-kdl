@@ -1,15 +1,11 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("KDL 2 values", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-kdl");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("source.kdl"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-kdl", "source.kdl");
   });
-
-  afterEach(() => editor?.destroy());
 
   it("parses and highlights keyword values and custom type annotations", async () => {
     editor.setText("node #true #false #null #inf #-inf #nan (custom)value\n");
